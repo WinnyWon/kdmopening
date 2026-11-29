@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MANUAL FOCUS — Opening Ceremony</title>
+<style>
+@font-face{font-family:GT;src:url('./GT-Standard-L-Standard-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:GT;src:url('./GT-Standard-L-Standard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:GT,Arial,'Apple SD Gothic Neo',sans-serif;color:#000;background:#fff;font-weight:500}button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#desktop{display:none;width:100%;height:100%;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:12px}#desktop p{margin:0;font-size:20px}#desktop small{font-size:14px}
+#mobile{width:100%;height:100dvh;display:grid;place-items:center;background:#f8e6e4;overflow:hidden}
+.poster{position:relative;width:100%;height:100%;overflow:hidden;container-type:size;background:#f8e6e4;isolation:isolate}.poster::before{content:'';position:absolute;inset:0;z-index:-1;background:url('./back.png') center 49.1%/cover no-repeat;filter:blur(24px);transform:scale(1.025)}.poster.focus-in::before{animation:focus-in 2.5s cubic-bezier(.42,0,.58,1) both}@keyframes focus-in{to{filter:blur(0);transform:scale(1)}}.poster.focus-in.focus-complete::before{animation:none;filter:blur(var(--background-blur,0px));transform:scale(var(--background-scale,1))}@media(prefers-reduced-motion:reduce){.poster::before{filter:none;transform:none}.poster.focus-in::before{animation:none}}
+.info{position:absolute;z-index:2;transition:none;}
+.top{top:3.3%;left:4.6%;font-size:9.1cqw;line-height:.91;letter-spacing:-.055em}.date{margin-top:3.5cqw}
+.bottom{left:4.6%;bottom:11.2%;font-size:4.05cqw;line-height:1.13;letter-spacing:-.045em;font-weight:700}.location{padding:0;border:0;background:none;text-align:left;text-decoration:underline;text-underline-offset:2px;display:block}
+.lettering{left:2.7%;bottom:3.2%;width:94.6%;height:auto;display:block}
+.lens{position:absolute;z-index:1;width:max(109cqw, 61.328cqh);height:auto;aspect-ratio:1 / 1;left:50%;top:49.1%;transform:translate(-50%,-50%);pointer-events:none}.lens img{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:1 / 1;transform-origin:50% 50%}
+.blurred .info{pointer-events:none}.back-button{position:absolute;z-index:4;right:4.6%;top:var(--back-top, 20%);transform:translateY(-100%);border:0;background:none;padding:0;font-size:3.5cqw;line-height:1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.ready .back-button{opacity:1;visibility:visible}.replay .lens{pointer-events:auto;cursor:pointer}
+.invite{position:absolute;z-index:3;left:50%;top:51.2%;transform:translate(-50%,-44%);width:85%;text-align:center;font-size:4.1cqw;line-height:1.12;letter-spacing:-.045em;opacity:0;visibility:hidden;transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1),visibility .95s}.revealed .invite{opacity:1;visibility:visible;transform:translate(-50%,-50%)}.invite p{margin:0 0 2.8cqw}.register{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
+/* Touch-first link cues */
+.location,.register{text-decoration-line:underline;text-decoration-thickness:1.5px;text-underline-offset:.19em;text-decoration-skip-ink:auto;transition:opacity .18s,transform .18s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:link-cue 2.8s ease-in-out infinite}
+.register{min-height:44px;animation-play-state:paused}.revealed .register{animation-play-state:running}.blurred .location{animation-play-state:paused}
+.location:active,.register:active{opacity:.55;transform:scale(.96);animation:none;text-underline-offset:.34em}
+.register::after{content:' ↗';display:inline-block;text-decoration:none;margin-left:.15em;font-size:.85em;animation:arrow-cue 2.8s ease-in-out infinite;animation-play-state:paused}.revealed .register::after{animation-play-state:running}
+@keyframes link-cue{0%,45%,100%{text-underline-offset:.19em}65%,80%{text-underline-offset:.34em}}
+@keyframes arrow-cue{0%,45%,100%{transform:translate(0,0)}65%,80%{transform:translate(2px,-2px)}}
+@media(hover:hover) and (pointer:fine){.location:hover,.register:hover{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.location,.register,.register::after{animation:none;transition:none}}
+/* Map selector — typographic index */
+.modal{position:absolute;inset:0;z-index:10;background:rgba(255,241,238,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;padding:6%;animation:veil-in .35s ease both}.modal[hidden]{display:none}
+.panel{width:100%;padding:0;color:#111;text-align:left;font-family:GT,Arial,'Apple SD Gothic Neo',sans-serif;font-weight:500;animation:panel-in .55s cubic-bezier(.22,1,.36,1) both}.panel a{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-top:1px solid #111;padding:9px 0;text-decoration:none;font-size:clamp(18px,5.5cqw,25px);line-height:1.15;letter-spacing:-.04em;transition:padding .35s cubic-bezier(.22,1,.36,1),background .35s}.panel a:last-of-type{border-bottom:1px solid #111}.panel a:hover,.panel a:active{padding-left:8px;background:#fff2}.map-arrow{font-size:24px;line-height:1;transition:transform .3s}.panel a:hover .map-arrow{transform:translate(3px,-3px)}.modal.closing{animation:veil-out .25s ease both}.modal.closing .panel{animation:panel-out .25s ease both}@keyframes veil-in{from{opacity:0}to{opacity:1}}@keyframes veil-out{to{opacity:0}}@keyframes panel-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes panel-out{to{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.modal,.panel,.modal.closing,.modal.closing .panel{animation:none}}
+
+@media (min-width: 600px){.poster{width:min(100%, 56.2857dvh);height:100%;}}
+@media (prefers-reduced-motion:reduce){.playing .lens img{animation:none}.info,.invite{transition:none}}
+/* Updated artwork layout — reference 518 × 918 */
+.top{top:3.7%;left:0;width:100%;text-align:center;color:#d34f4b;font-size:10cqw;line-height:.82;letter-spacing:-.055em}
+.date{margin-top:2.1cqw;font-size:4.8cqw;line-height:1.1;letter-spacing:-.045em}
+.bottom{left:0;width:100%;bottom:10.8%;text-align:center;color:white;font-size:4.05cqw;line-height:1.18;letter-spacing:-.045em}
+.location{display:block;margin:auto;text-align:center;animation:none;text-decoration:none;line-height:1.18}
+.location span{display:block;text-decoration:underline dotted;text-underline-offset:.18em;text-decoration-thickness:1px}
+.lettering{left:3.2%;width:93.6%;bottom:3%}
+.invite{top:48.5%;width:94%;color:white;font-size:4.8cqw;line-height:1.48;letter-spacing:-.045em}
+.invite p{margin:0 0 6.1cqw}
+.actions{display:flex;flex-direction:column;align-items:center;gap:2.1cqw}
+.actions .pill{display:flex;align-items:center;justify-content:center;gap:2.5cqw;width:33.3cqw;min-height:44px;height:11.3cqw;border:1px solid white;border-radius:999px;background:rgba(155,65,55,.48);color:white;text-decoration:none;font-size:4.8cqw;line-height:1;padding:0;animation:none;transition:transform .2s,background .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.actions .pill::after{content:none}.actions .pill:active{transform:scale(.95);background:rgba(155,65,55,.7);opacity:1}.pill svg{width:5.1cqw;height:5.1cqw;flex:none}
+.back-button{color:#d34f4b;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0;right:3.2%;font-size:4cqw;filter:drop-shadow(0 1px 3px #fff8);touch-action:manipulation;transform:translateY(-75%)}
+
+
+/* RSVP — same visual language as invitation */
+.rsvp[hidden],.privacy[hidden]{display:none}
+.rsvp{position:absolute;inset:0;z-index:6;overflow:auto;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) 7% max(24px,env(safe-area-inset-bottom));color:white;background:rgba(115,30,25,.24);animation:veil-in .4s ease both;overscroll-behavior:contain}
+.rsvp-inner{width:100%;max-width:440px;margin:auto;animation:panel-in .55s cubic-bezier(.22,1,.36,1) both}
+.rsvp h1{font-size:clamp(30px,9cqw,46px);line-height:1;margin:0;text-align:center;letter-spacing:-.05em;font-weight:500}
+.rsvp-sub{text-align:center;font-size:clamp(13px,3.6cqw,18px);margin:12px 0 30px}
+.rsvp label.field{display:block;font-size:16px;margin:0 0 16px}
+.rsvp input[type=text]{display:block;width:100%;margin-top:7px;border:1px solid white;border-radius:999px;background:rgba(155,65,55,.38);color:white;padding:12px 17px;font:inherit;font-size:16px;outline:none;min-height:46px}
+.rsvp input::placeholder{color:rgba(255,255,255,.8)}.rsvp input:focus{outline:2px solid white;outline-offset:2px}
+.consent{display:flex;align-items:flex-start;gap:9px;border-top:1px solid #ffffff80;padding-top:18px;margin:24px 0 18px;font-size:14px;line-height:1.5}.consent label{flex:1}.consent input{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;border:1px solid white;border-radius:50%;margin:1px 0;background:transparent;display:grid;place-items:center}.consent input:checked{background:white}.consent input:checked::after{content:'✓';color:#a74740;font-size:15px}.privacy-link{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;font-size:13px;min-height:24px}
+.rsvp-submit{width:100%;border:1px solid white;border-radius:999px;background:rgba(155,65,55,.48);color:white;font:inherit;font-size:18px;min-height:48px;transition:opacity .2s,transform .2s}.rsvp-submit:disabled{opacity:.45;cursor:default}.rsvp-submit:not(:disabled):active{transform:scale(.98)}
+.rsvp-back{display:block;border:0;background:none;color:white;font-size:15px;padding:12px 0;margin:0 0 20px;min-height:44px}.rsvp-status{font-size:14px;text-align:center;line-height:1.5;min-height:1.5em;margin:12px 0 0}
+.privacy{position:absolute;inset:0;z-index:12;display:grid;place-items:center;padding:7%;background:rgba(100,25,20,.78);color:white;animation:veil-in .3s ease both}.privacy article{width:100%;max-width:440px;max-height:100%;overflow:auto;border-top:1px solid white;border-bottom:1px solid white;padding:20px 0;font-size:16px;line-height:1.65}.privacy h2{font-size:21px;margin:0 0 12px}.privacy p{margin:0 0 12px}.privacy button{display:block;margin-left:auto;border:1px solid white;border-radius:999px;background:none;padding:8px 24px;min-height:44px}.poster.rsvp-open .invite,.poster.rsvp-open .back-button{opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.rsvp,.rsvp-inner,.privacy{animation:none}}
+.privacy .privacy-refusal{line-height:1.3;word-break:keep-all;overflow-wrap:break-word}.back-button{white-space:nowrap;font-size:3.5cqw}
+</style>
+</head>
+<body>
+<section id="desktop"><p>모바일 전용 웹사이트입니다. 모바일 기기로 열어주세요.</p><small>This website is designed for mobile devices. Please open it on your mobile device.</small></section>
+<main id="mobile">
+<div class="poster" id="poster">
+<div class="info top">opening<br>ceremony<div class="date">12.10.Thur 15:00-</div></div>
+<div class="lens"><img src="./lensgraphic.svg" alt=""></div>
+<div class="info bottom"><button class="location" id="location">COCIETY<span>서울시 성동구 왕십리로 82-20 코사이어티</span></button></div>
+<img class="info lettering" src="./lettering.svg" alt="MANUAL FOCUS">
+<button class="back-button" id="back" aria-label="첫 화면으로 돌아가기" disabled>◀ 이전</button>
+<div class="invite" id="invite" inert><p><span id="guest">00</span>님을 오프닝 행사에<br>초대합니다!</p><div class="actions"><button class="register pill" id="register">참여 등록 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4M5 4H20V19"/></svg></button><a class="pill" id="directions" target="_blank" rel="noopener noreferrer">오시는 길 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4M5 4H20V19"/></svg></a></div></div>
+<section class="rsvp" id="rsvp" hidden aria-label="참석 등록">
+<div class="rsvp-inner"><button type="button" class="rsvp-back" id="rsvpBack">◀ 이전</button>
+<h1>RSVP</h1><p class="rsvp-sub">2026 KDM+ MANUAL FOCUS</p>
+<form id="rsvpForm"><label class="field">성명<input type="text" id="rsvpName" name="name" autocomplete="name" placeholder="성명을 입력해 주세요" required></label>
+<label class="field">소속<input type="text" id="rsvpOrg" name="organization" autocomplete="organization" placeholder="소속을 입력해 주세요" required></label>
+<div class="consent"><input type="checkbox" id="consent" required><label for="consent">개인정보 수집·이용에 동의합니다. (필수)</label><button type="button" class="privacy-link" id="privacyOpen">전문 보기</button></div>
+<button class="rsvp-submit" id="rsvpSubmit" type="submit" disabled>참여 등록하기</button><p class="rsvp-status" id="rsvpStatus" role="status"></p></form></div></section>
+<div class="privacy" id="privacy" hidden><article role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><h2 id="privacyTitle">개인정보 수집·이용 안내</h2><p>수집 목적: 행사 참석 등록 및 참석자 관리<br>수집 항목: 성명, 소속<br>보유 기간: 행사 종료 후 30일까지</p><p class="privacy-refusal">동의를 거부할 권리가 있으며, 미동의 시 사전 참석 등록이 제한될 수 있습니다.</p><button type="button" id="privacyClose">닫기</button></article></div>
+<div class="modal" id="mapModal" hidden><div class="panel" role="dialog" aria-modal="true" aria-label="지도 앱 선택"><a id="naver" target="_blank" rel="noopener noreferrer"><span>네이버 지도</span><span class="map-arrow" aria-hidden="true">↗</span></a><a id="google" target="_blank" rel="noopener noreferrer"><span>Google Maps</span><span class="map-arrow" aria-hidden="true">↗</span></a></div></div>
+</div>
+</main>
+<script>
+// 일반 데스크톱은 차단하고 로컬 개발 환경에서는 미리보기를 허용합니다.
+const MOBILE_ONLY = true;
+const localPreview = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const mobile = /Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
+const poster = document.getElementById('poster');
+const invite = document.getElementById('invite');
+const modal = document.getElementById('mapModal');
+const locationButton = document.getElementById('location');
+const guest = new URLSearchParams(location.search).get('name');
+if(guest && guest.trim()) document.getElementById('guest').textContent = guest.trim();
+const address = '서울특별시 성동구 왕십리로 82-20 코사이어티';
+document.getElementById('directions').href = document.getElementById('naver').href = 'https://map.naver.com/p/search/' + encodeURIComponent(address);
+document.getElementById('google').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+locationButton.addEventListener('click',()=>{modal.classList.remove('closing');modal.hidden=false;document.getElementById('naver').focus({preventScroll:true})});
+function closeMap(){if(modal.hidden||modal.classList.contains('closing'))return;modal.classList.add('closing');setTimeout(()=>{modal.hidden=true;modal.classList.remove('closing');if(!locationButton.disabled)locationButton.focus({preventScroll:true})},250)}
+modal.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const items=[...modal.querySelectorAll('button,a')];const i=items.indexOf(document.activeElement);e.preventDefault();items[(i+(e.shiftKey?-1:1)+items.length)%items.length].focus()});
+
+modal.addEventListener('click',e=>{if(e.target===modal)closeMap()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeMap()});
+// Google Sheets 연결 시 이 함수만 교체하면 됩니다.
+const rsvp=document.getElementById('rsvp'), form=document.getElementById('rsvpForm'), privacy=document.getElementById('privacy');
+const nameField=document.getElementById('rsvpName'), orgField=document.getElementById('rsvpOrg'), consent=document.getElementById('consent'), submit=document.getElementById('rsvpSubmit'), status=document.getElementById('rsvpStatus');
+const register=document.getElementById('register'), rsvpBack=document.getElementById('rsvpBack'), privacyOpen=document.getElementById('privacyOpen'), privacyClose=document.getElementById('privacyClose');
+let sending=false, completed=false, requestToken='';
+function validate(){submit.disabled=sending||completed||!(nameField.value.trim()&&orgField.value.trim()&&consent.checked);if(!sending&&!completed)status.textContent='';}
+form.addEventListener('input',validate);
+register.addEventListener('click',()=>{poster.classList.add('rsvp-open');invite.inert=true;rsvp.hidden=false;rsvpBack.focus({preventScroll:true});validate();});
+rsvpBack.addEventListener('click',()=>{rsvp.hidden=true;poster.classList.remove('rsvp-open');invite.inert=false;register.focus({preventScroll:true});});
+privacyOpen.addEventListener('click',()=>{privacy.hidden=false;rsvp.inert=true;privacyClose.focus();});
+function closePrivacy(){privacy.hidden=true;rsvp.inert=false;privacyOpen.focus({preventScroll:true});}
+privacyClose.addEventListener('click',closePrivacy);privacy.addEventListener('click',e=>{if(e.target===privacy)closePrivacy();});
+document.addEventListener('keydown',e=>{if(!privacy.hidden){if(e.key==='Escape')closePrivacy();if(e.key==='Tab'){e.preventDefault();privacyClose.focus();}}else if(!rsvp.hidden&&e.key==='Escape')rsvpBack.click();});
+// Google Sheets endpoint to be connected later. No personal data is transmitted or stored yet.
+const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzoz9Rr0jOlvbzgPRSreoSDkopwhFybLHuIEi4WzukNTxFjhgLGH5HCZqzNBaW3Dwzvcg/exec';
+form.addEventListener('submit',e=>{
+ e.preventDefault(); if(submit.disabled)return;
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(RSVP_ENDPOINT)){status.textContent='등록 서버 주소를 설정해 주세요.';return;}
+ sending=true; validate(); status.textContent='등록 중입니다…';
+ if(!requestToken) requestToken=crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+ const frame=document.createElement('iframe'); frame.name='rsvp_'+requestToken;frame.hidden=true;document.body.append(frame);
+ const post=document.createElement('form');post.method='POST';post.action=RSVP_ENDPOINT;post.target=frame.name;post.hidden=true;
+ const fields={name:nameField.value.trim(),organization:orgField.value.trim(),consent:'yes',token:requestToken};
+ for(const [key,value] of Object.entries(fields)){const input=document.createElement('input');input.type='hidden';input.name=key;input.value=value;post.append(input);}
+ document.body.append(post);
+ function finish(ok,timeout=false){clearTimeout(timer);window.removeEventListener('message',receive);post.remove();frame.remove();sending=false;completed=ok;validate();status.textContent=ok?'참여 등록이 완료되었습니다. 감사합니다!':timeout?'등록 결과를 확인하지 못했습니다. 다시 시도해 주세요.':'등록에 실패했습니다. 관리자에게 문의하거나 다시 시도해 주세요.';submit.textContent=ok?'등록 완료':'참여 등록하기';if(ok){nameField.readOnly=true;orgField.readOnly=true;consent.disabled=true;}}
+ function receive(event){const d=event.data;if(!/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(event.origin)||!d||d.type!=='rsvp-result'||d.token!==requestToken)return;finish(d.ok===true);}
+ window.addEventListener('message',receive);const timer=setTimeout(()=>finish(false,true),35000);post.submit();
+});
+
+if(MOBILE_ONLY && !mobile && !localPreview){document.getElementById('mobile').style.display='none';document.getElementById('desktop').style.display='flex';}
+else{
+const TURN_MS = 2200;
+const TOTAL = TURN_MS * 3;
+const lens = poster.querySelector('.lens img');
+const lensWrap = poster.querySelector('.lens');
+const infos = poster.querySelectorAll('.info');
+const back = document.getElementById('back');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let state = 'initial';
+// Align the visible triangle with the bottom of the date text.
+function alignBack(){
+  const date = poster.querySelector('.date').getBoundingClientRect();
+  poster.style.setProperty('--back-top', `${date.bottom-poster.getBoundingClientRect().top}px`);
+}
+new ResizeObserver(alignBack).observe(poster);
+if(document.fonts) document.fonts.ready.then(alignBack);
+alignBack();
+// Three complete turns, with at least one direction change per run.
+let directions = [];
+function chooseDirections(){
+  const first=Math.random()<.5?1:-1;
+  return Math.random()<.5?[first,-first,first]:[first,first,-first];
+}
+function smooth(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+function draw(progress){
+  const turns=Math.max(0,Math.min(3,progress*3));
+  const index=Math.min(2,Math.floor(turns));
+  const local=turns-index;
+  const completed=directions.slice(0,index).reduce((a,b)=>a+b,0);
+  const angle=360*(completed+directions[index]*(.5-.5*Math.cos(Math.PI*local)));
+  lens.style.transform=`rotate(${angle}deg)`;
+  const blur=smooth((turns-1)/2)*5;
+  infos.forEach(el=>el.style.filter=`blur(${blur}px)`);
+  const backgroundBlur=smooth((turns-1)/2)*10;
+  lens.style.filter=`blur(${smooth((turns-1)/2)*5}px)`;
+  poster.style.setProperty("--background-blur",`${backgroundBlur}px`);
+  poster.style.setProperty("--background-scale",1+backgroundBlur/250);
+}
+function animate(reverse){
+  state = 'moving';
+  if(!reverse)directions=chooseDirections();
+  poster.classList.remove('ready','replay');
+  back.disabled = true;
+  if(reverse){poster.classList.remove('revealed');invite.inert=true;}
+  const duration = reduced ? 0 : TOTAL;
+  let start;
+  function frame(now){
+    if(start===undefined)start=now;
+    const t=duration ? Math.min(1,(now-start)/duration):1;
+    const eased=t;
+    const progress=reverse?1-eased:eased;
+    draw(progress);
+    const blurred=progress>1/3;
+    poster.classList.toggle('blurred',blurred);
+    locationButton.disabled=blurred;
+    if(!reverse && progress>=2/3)poster.classList.add('revealed');
+    if(t<1){requestAnimationFrame(frame);return;}
+    if(reverse){
+      state='initial';poster.classList.add('replay');
+      lensWrap.setAttribute('role','button');lensWrap.setAttribute('aria-label','초대장 다시 보기');lensWrap.tabIndex=0;
+    }else{
+      state='invited';poster.classList.add('ready','revealed');invite.inert=false;back.disabled=false;
+    }
+  }
+  requestAnimationFrame(frame);
+}
+back.addEventListener('click',()=>{if(state==='invited')animate(true)});
+function replay(){if(state==='initial'){lensWrap.removeAttribute('role');lensWrap.removeAttribute('tabindex');animate(false)}}
+lensWrap.addEventListener('click',replay);
+lensWrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();replay()}});
+window.addEventListener('load',()=>{
+  poster.classList.add('focus-in');
+  const begin=()=>{poster.classList.add('focus-complete');animate(false)};
+  if(reduced)begin();else setTimeout(begin,2500);
+},{once:true});
+}
+</script>
+</body>
+</html>
